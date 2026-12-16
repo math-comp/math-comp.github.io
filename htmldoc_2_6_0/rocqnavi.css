@@ -25,11 +25,6 @@ body {
   font-size: large;
 }
 
-* {
-    margin: 0em;
-    padding: 0em;
-}
-
 h1 {
     font-size: 1.5em;
     font-weight: bold;
@@ -45,8 +40,13 @@ h3 {
 
 h1, h2, h3, h4, h5, h6 {
   font-family: sans-serif;
-  margin-top: 0.5em;
-  margin-bottom: 0.5em;
+  margin-top: 0.3em;
+  margin-bottom: 0.3em;
+}
+
+div.graph svg {
+  max-width: 100%;
+  height: auto;
 }
 
 div.sidebar{
@@ -59,16 +59,28 @@ div.sidebar ul {
     padding-inline-start: 10px;
 }
 
-div.content {
-  max-width: 80ch;
+div.sidebar-right {
+    padding: 1em;
+}
+div.sidebar-right > * + * {
+    margin-top: 1em;
+}
+div.sidebar-right details + details {
+    margin-top: 0.75em;
 }
 
-div.coq, code {
-    padding: 1em;
-    font-family: "Fira Code", monospace;
+div.content {
+  padding-left:0.5em;
+  max-width: 100%;
+}
+
+div.coq {
+  padding: 0.0em;
+  font-family: "Source Code Pro", monospace;
+  font-variant-ligatures: none;
 }
 div.coq li {
-  margin-left: 2em;
+  margin-left: 0em;
 }
 
 div.doc {
@@ -80,7 +92,7 @@ div.doc {
 }
 
 summary.toggleproof {
-  list-style-position: outside;
+  list-style-position: inside;
   font-size: 0.8em;
   text-decoration: underline;
 }
@@ -97,10 +109,8 @@ div.footer {
 }
 
 span.docright {
-  position: absolute;
-  left: 60%;
-  width: 40%;
   font-family: serif;
+  background-color: #f2f1f1;
 }
 
 span.bracket {
@@ -108,18 +118,21 @@ span.bracket {
   color: #008000;
 }
 
-span.vernacular {
+.vernacular {
   color:  #9400d3;
 }
 
-span.gallina-kwd {
+.gallina-kwd {
   color:  #228b22;
 }
 
 .hierarchy-builder {
   color: #ff4500;
-  margin: 2em 0;
   border: solid 1px #cd0000;
+}
+
+span.quoted {
+    color: #8B2252; //VioletRed4 (same as proofgeneral)
 }
 
 span.comment {
@@ -134,6 +147,18 @@ a:visited {color : #0000BF; text-decoration : none; }
 a:link {color : #0000BF; text-decoration : none; }
 a:hover {text-decoration : none; }
 a:active {text-decoration : none; }
+
+a[target="_blank"]::after {
+  content: "";
+  display: inline-block;
+  width: 0.75em;
+  height: 0.75em;
+  margin-left: 0.25em;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14z'/%3E%3Cpath d='M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7h-2z'/%3E%3C/svg%3E") no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14z'/%3E%3Cpath d='M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7h-2z'/%3E%3C/svg%3E") no-repeat center / contain;
+  vertical-align: middle;
+}
 
 .coq :target {
   background-color: yellow;
@@ -152,11 +177,36 @@ div.ssrdoc {
     border-left: solid lightgray 2px;
     font-family: serif;
     transition: linear 0.5s;
-}
-div.ssrdoc:hover {
     background-color: #f2f1f1;
-    transition: linear 0.5s;
 }
+
+div.md table {
+    border-collapse: collapse;
+}
+div.md th,
+div.md td {
+    border-left: 1px solid #888;
+    border-right: 1px solid #888;
+    padding: 2px 10px;
+}
+div.md th {
+    background-color: #ddd;
+    font-weight: bold;
+}
+
+/* Section/Module block. */
+.block {
+    display: block;
+    border-left: 2px solid var(--accent-line);
+    background-color: var(--accent-wash);
+    padding-left: 4px;
+    margin-left: -4px;
+    padding-right: 4px;
+    margin-right: -4px;
+  }
+
+.block.section { --accent-line: #6a9a94; --accent-wash: rgba(106,154,148,0.12); }
+.block.module  { --accent-line: #7a84ad; --accent-wash: rgba(122,132,173,0.12); }
 
 .warning {
     color: #cd0000;
@@ -166,12 +216,21 @@ img.img-darkmode-enable {
     isolation: auto;
 }
 
+.darkmode--activated a[target="_blank"]::after {
+    background-color: white;
+}
+
 .darkmode--activated span.katex {
     color: white;
 }
 
 .darkmode--activated span.docright {
     color: white;
+}
+
+:root {
+    --sidebar-left-width: 250px;
+    --sidebar-right-width: 250px;
 }
 
 @media screen and (max-width:960px) {
@@ -188,13 +247,22 @@ img.img-darkmode-enable {
         grid-row: 2;
     }
 
+    div.sidebar-right {
+        grid-row: 3;
+    }
+
+    .resizer {
+        display: none;
+    }
+
 }
 
 @media screen and (min-width:960px) {
 
     main {
         display: grid;
-        grid-template-columns: 250px 1fr;
+        grid-template-columns:
+            var(--sidebar-left-width) 6px 1fr 6px var(--sidebar-right-width);
     }
 
     div.sidebar {
@@ -205,10 +273,50 @@ img.img-darkmode-enable {
     }
 
     div.coq {
-        grid-column: 2;
+        grid-column: 3;
         overflow-x: auto;
         overflow-y: auto;
         height: 100vh;
+    }
+
+    div.sidebar-right {
+        grid-column: 5;
+        overflow-x: auto;
+        overflow-y: auto;
+        height: 100vh;
+    }
+
+    .resizer {
+        grid-row: 1;
+        cursor: col-resize;
+        background-color: transparent;
+        height: 100vh;
+        position: relative;
+    }
+
+    .resizer::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        width: 1px;
+        transform: translateX(-50%);
+        background-color: #bbbbbb;
+    }
+
+    .resizer:hover::after,
+    .resizer.resizing::after {
+        width: 3px;
+        background-color: #888888;
+    }
+
+    .resizer-left {
+        grid-column: 2;
+    }
+
+    .resizer-right {
+        grid-column: 4;
     }
 
 }
